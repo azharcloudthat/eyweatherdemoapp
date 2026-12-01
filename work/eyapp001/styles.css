@@ -1,0 +1,263 @@
+:root {
+    color-scheme: light;
+    --ink: #2e2e38;
+    --muted: #65656d;
+    --accent: #ffe600;
+    --accent-hover: #e6cf00;
+    --line: #d7d7dc;
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #f8f8f7, #eceeef);
+}
+
+.site-header {
+    background: var(--ink);
+    color: #fff;
+}
+
+.header-inner {
+    width: min(100% - 64px, 1120px);
+    min-height: 84px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 52px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand-divider {
+    padding: 0 5px;
+    color: #a9a9ae;
+}
+
+.brand-purpose {
+    margin: 0;
+    color: #ededee;
+    font-size: 13px;
+    text-align: right;
+}
+
+main {
+    width: min(100% - 48px, 640px);
+    margin: auto;
+    padding: 72px 0;
+}
+
+.page-heading {
+    margin-bottom: 36px;
+}
+
+.eyebrow {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.eyebrow span {
+    padding: 0 6px;
+    color: #a4a4ab;
+}
+
+h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+h1::after {
+    display: block;
+    width: 56px;
+    height: 5px;
+    margin-top: 20px;
+    background: var(--accent);
+    content: "";
+}
+
+#location-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+}
+
+#location-search label {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+button {
+    min-height: 54px;
+    border-radius: 2px;
+    font: inherit;
+}
+
+input {
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid #a7a7ae;
+    background: #fff;
+    color: var(--ink);
+}
+
+input::placeholder {
+    color: #73737b;
+}
+
+button {
+    padding: 0 28px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+button:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+}
+
+:focus-visible {
+    outline: 3px solid #5863a2;
+    outline-offset: 3px;
+}
+
+#results {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#weather-results h3 {
+    margin: 24px 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+#weather-results p {
+    margin: 10px 0;
+    color: #4a4a52;
+}
+
+.weather-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 28px;
+}
+
+.weather-field svg,
+.weather-field i {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    color: #60606a;
+}
+
+#status:not(:empty) {
+    margin: 16px 0 0;
+    color: var(--muted);
+}
+
+#status:empty {
+    display: none;
+}
+
+footer {
+    width: min(100% - 64px, 1120px);
+    margin: 0 auto;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+footer a {
+    color: inherit;
+}
+
+@media (max-width: 480px) {
+    .header-inner {
+        width: calc(100% - 40px);
+        min-height: 72px;
+    }
+
+    .brand-purpose {
+        max-width: 145px;
+        font-size: 11px;
+    }
+
+    main {
+        padding: 52px 0;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #location-search {
+        grid-template-columns: 1fr;
+    }
+
+    #location-search label {
+        grid-column: auto;
+    }
+
+    footer {
+        width: calc(100% - 40px);
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
